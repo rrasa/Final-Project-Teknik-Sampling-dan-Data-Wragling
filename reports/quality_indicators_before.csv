@@ -1,0 +1,7 @@
+Indikator,Yang diukur,Nilai sebelum (%)
+Completeness,Sel terisi,99.998
+Row completeness,Baris tanpa nilai kosong,99.985
+Uniqueness,Baris tidak berulang (track_id + playlist_id),98.227
+Validity,Baris lolos aturan domain keras,99.997
+Consistency,Baris pada playlist berlabel subgenre tunggal,96.409
+Format consistency,Tanggal rilis berformat YYYY-MM-DD,94.256
