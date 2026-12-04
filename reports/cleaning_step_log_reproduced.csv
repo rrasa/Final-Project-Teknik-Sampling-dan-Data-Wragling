@@ -1,0 +1,7 @@
+Langkah,Issue terkait,Baris sebelum,Baris sesudah,Baris dihapus,Kolom
+1. Hapus baris metadata kosong,QI-01,32833,32828,5,23
+2. Hapus baris audio gagal,QI-10,32828,32827,1,23
+3. Standardisasi teks,"QI-14, QI-15",32827,32827,0,25
+4. Selesaikan duplikat subgenre,"QI-04, QI-21",32827,32504,323,26
+5. Tandai (flag) kasus valid-tidak-biasa,"QI-06, QI-11",32504,32504,0,28
+6. Konversi tipe data,"QI-07, QI-08",32504,32504,0,30
