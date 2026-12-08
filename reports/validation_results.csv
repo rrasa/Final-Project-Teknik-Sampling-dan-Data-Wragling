@@ -1,12 +1,15 @@
 check_id,category,description,status,actual,criterion,violations
-V01,Schema,Kolom wajib tersedia,PASS,0 kolom hilang: [],Semua kolom wajib tersedia,0.0
-V02,Completeness,Metadata inti lagu tidak missing,PASS,0 baris memiliki metadata kosong,0 baris,0.0
+V01,Schema,Kolom wajib tersedia,PASS,Kolom hilang: [],Semua kolom wajib tersedia,0.0
+V02,Completeness,Metadata inti tidak missing,PASS,0 baris metadata kosong,0 baris,0.0
 V03,Data type,Kolom numerik memiliki dtype numerik,PASS,Kolom tidak numerik: [],Semua kolom numerik bertipe number,0.0
-V04,Domain,"Fitur audio berbatas berada pada rentang [0, 1]",PASS,"{'danceability': 0, 'energy': 0, 'speechiness': 0, 'acousticness': 0, 'instrumentalness': 0, 'liveness': 0, 'valence': 0}",0 nilai di luar rentang atau missing,0.0
-V05,Domain,track_popularity berada pada rentang 0-100,PASS,0 nilai tidak valid,0 nilai tidak valid,0.0
+V04,Domain,"Fitur audio berada pada rentang [0, 1]",PASS,"{'danceability': 0, 'energy': 0, 'speechiness': 0, 'acousticness': 0, 'instrumentalness': 0, 'liveness': 0, 'valence': 0}",0 nilai di luar rentang atau missing,0.0
+V05,Domain,Popularitas berada pada rentang 0-100,PASS,0 nilai tidak valid,0 nilai tidak valid,0.0
 V06,Domain,Baris kegagalan ekstraksi audio sudah ditangani,PASS,0 baris seluruh fitur audio utama bernilai 0,0 baris,0.0
-V07,Uniqueness,Kombinasi track_id + playlist_id + playlist_genre unik,PASS,0 baris duplikat pada kunci komposit,0 duplikasi,0.0
-V08,Derived consistency,Flag popularity_zero konsisten dengan track_popularity,PASS,{'popularity_zero': 0},0 ketidaksesuaian,0.0
-V09,Data type,Tanggal rilis non-missing dapat diparse,PASS,0 tanggal gagal diparse,0 tanggal gagal diparse,0.0
-V10,Pipeline integrity,Jumlah baris tidak bertambah setelah cleaning,PASS,"Raw=32,833; clean=32,504",Jumlah baris clean <= raw,0.0
-V11,Transformation,Konsistensi release_decade,NOT_APPLICABLE,Kolom C3 belum tersedia,Kolom release_year dan release_decade tersedia,
+V07,Uniqueness,Kunci komposit track-playlist-genre unik,PASS,0 duplikasi,0 duplikasi,0.0
+V08,Derived consistency,Flag popularity_zero konsisten,PASS,0 ketidaksesuaian,0 ketidaksesuaian,0.0
+V09,Data type,Tanggal rilis bertipe datetime,PASS,datetime64[ns],datetime64,0.0
+V10,Pipeline integrity,Jumlah baris final cocok dengan log cleaning,PASS,32504,Sama dengan jumlah akhir log cleaning,
+V11,Transformation,Dekade sesuai dengan tahun rilis,PASS,0,0 ketidaksesuaian,
+V12,Integration,Integrasi mempertahankan kunci urut keanggotaan,PASS,True,Kunci dan urutan sama,
+V13,Integration,Setiap keanggotaan merujuk ke satu lagu,PASS,28351,track_id unik dan seluruh keanggotaan memiliki pasangan,
+V14,Completeness,Dataset terintegrasi lengkap,PASS,0,0 sel kosong,

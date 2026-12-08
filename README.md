@@ -1,174 +1,66 @@
-# Spotify Songs: Data Wrangling and Exploratory Data Analysis
+# Spotify Songs · Final Project Teknik Sampling dan Data Wrangling
 
-**Final Project: Teknik Sampling dan Data Wrangling**
+**S1 Sains Data, Institut Teknologi Sepuluh Nopember**
 
-## 1. Project Overview
+[Notebook publik di Kaggle](https://www.kaggle.com/code/someonenew23/final-project-teknik-sampling-dan-data-wragling)
 
-This project focuses on data quality assessment, data cleaning, transformation, validation, and exploratory data analysis (EDA) using the Spotify Songs dataset.
+Proyek ini mengolah 32.833 kemunculan lagu dalam playlist Spotify untuk menjawab tiga pertanyaan. Bagaimana popularitas berbeda antar-genre? Seberapa kuat hubungan fitur audio dengan popularitas? Bagaimana profil audio tiap genre? Satu lagu bisa muncul di beberapa playlist. Karena itu, pilihan unit analisis menentukan bobot setiap lagu dalam hasil akhir.
 
-The primary objective is to transform raw Spotify song data into a structured and analysis-ready dataset through a reproducible data wrangling workflow. The project also explores music genre distributions, track popularity, and audio feature characteristics.
+## Dataset dan alur pengolahan
 
-This project emphasizes data preparation and descriptive analysis. Predictive machine learning models are outside its scope.
+Data mentah terdiri atas satu CSV dengan 23 kolom yang mencakup identitas lagu, album dan playlist, genre, skor popularitas, serta fitur audio. Data berasal dari repositori dataset mata kuliah. [Unduh CSV dari commit sumber](https://raw.githubusercontent.com/neni1705/FinalProject_DataWrangling-DS-ITS/488de37a5a559275194d62baa48812ce69d2307c/Dataset/Spotify%20Genre%20dataset/spotify_songs.csv) · [Kamus data](reports/data_dictionary.csv)
 
-## 2. Project Objectives
+| Tahap | Isi dan hasil |
+|---|---|
+| [01 · Pemahaman data](notebooks/01_Data_Understanding.ipynb) | Profil variabel, unit observasi, relasi lagu–playlist, dan pertanyaan analitis. |
+| [02 · Audit kualitas](notebooks/02_Quality_Assessment.ipynb) | Tujuh kategori pemeriksaan, termasuk pola metadata kosong, duplikasi, dan pencilan. Bukti serta keputusan per masalah tersedia di [log kualitas](reports/quality_issue_log.csv). |
+| [03 · Cleaning dan transformasi](notebooks/03_cleaning_transformation.ipynb) | Pipeline mengeluarkan lima baris dengan metadata inti kosong dan satu baris dengan pola kegagalan ekstraksi audio. Untuk setiap kombinasi lagu–playlist–genre, pipeline memilih subgenre dominan sehingga 323 baris berlebih terhapus. Tabel lagu unik lalu digabungkan kembali dengan tabel keanggotaan playlist. |
+| [04 · Validasi dan EDA](notebooks/04_Validation_EDA.ipynb) | Pipeline dijalankan ulang dari data mentah. Pemeriksaan mencakup keunikan kunci, domain nilai, fitur turunan, integritas penggabungan, dan kecocokan dengan CSV hasil ekspor. |
+| [05 · Notebook publikasi](notebooks/05_kaggle_publication.ipynb) | Versi mandiri yang menyatukan pengolahan data, validasi, grafik, dan interpretasi untuk pembaca Kaggle. |
 
-1. Understand the structure and characteristics of the raw Spotify dataset.
-2. Identify data quality issues, including missing values, duplicate observations, inconsistent formats, and invalid records.
-3. Apply appropriate data cleaning and transformation techniques.
-4. Validate the processed dataset using predefined quality checks.
-5. Conduct exploratory data analysis to answer the analytical questions.
-6. Document the workflow to support reproducibility and transparency.
+Dalam eksperimen imputasi, 2.835 nilai *danceability* sengaja disembunyikan pada salinan tabel lagu unik. Regresi linear menghasilkan MAE 0,1075, sedangkan imputasi rata-rata menghasilkan 0,1182. Eksperimen ini mengukur akurasi pada nilai yang diketahui dan tidak mengubah dataset final. [Hasil eksperimen](reports/missing_data_comparison.csv)
 
-## 3. Dataset Description
+## Temuan utama
 
-The project uses the Spotify Songs / Spotify Genre Dataset.
+1. **Popularitas antar-genre.** Dengan satu observasi per pasangan lagu–genre, pop memiliki rata-rata popularitas tertinggi (45,91 dari 100) dan EDM terendah (34,07). Jika setiap kemunculan playlist diberi bobot yang sama, rata-rata Latin naik dari 44,27 menjadi 46,36. [Ringkasan popularitas](reports/eda_genre_popularity.csv) · [Analisis sensitivitas](reports/sensitivity_analysis.csv)
+2. **Fitur audio dan popularitas.** Pada 28.351 lagu unik, keempat fitur yang diuji memiliki korelasi linear lemah dengan popularitas. Korelasi absolut terbesar terdapat pada *energy*, dengan Pearson r = −0,104. [Tabel korelasi](reports/eda_audio_correlation.csv)
+3. **Profil audio.** EDM memiliki median *energy* tertinggi (0,827), sedangkan R&B terendah (0,599). Rap mencatat median *danceability* tertinggi (0,734). [Profil audio per genre](reports/eda_genre_audio.csv)
 
-The dataset contains song metadata, playlist information, popularity scores, and audio features.
+Genre mengikuti label playlist, sehingga satu lagu dapat masuk ke beberapa genre. Hasil menggambarkan playlist dalam sampel dan skor popularitas pada waktu pengambilan data. Kelima baris yang kehilangan metadata juga memiliki popularitas nol, sehingga penghapusannya sedikit mengurangi representasi lagu berskor rendah.
 
-Examples of variables include:
+## Menjalankan ulang proyek
 
-- `track_id`: Unique identifier of a track.
-- `track_name`: Song title.
-- `track_artist`: Artist name.
-- `track_popularity`: Popularity score.
-- `playlist_genre`: Playlist genre.
-- `playlist_subgenre`: Playlist subgenre.
-- `danceability`: Danceability score.
-- `energy`: Energy score.
-- `valence`: Musical positiveness score.
-- `tempo`: Estimated tempo in beats per minute.
+Gunakan Python 3.10 atau lebih baru. Dari folder utama repositori, pasang dependensi dan buka Jupyter.
 
-**Original dataset source:**  
-[Insert the verified original dataset URL here.]
+Untuk membuat salinan lokal pertama kali, jalankan:
 
-If redistribution of the original dataset is not permitted, users should access it through the original source rather than downloading it from this repository.
-
-## 4. Repository Structure
-
-```text
-Final-Project-Teknik-Sampling-dan-Data-Wragling/
-├── data/
-│   ├── raw/
-│   ├── interim/
-│   └── processed/
-├── notebooks/
-│   ├── 01_data_understanding.ipynb
-│   ├── 02_quality_assessment.ipynb
-│   ├── 03_cleaning_transformation.ipynb
-│   └── 04_Validation_EDA.ipynb
-├── src/
-│   ├── __init__.py
-│   ├── cleaning.py
-│   ├── transformation.py
-│   └── validation.py
-├── reports/
-│   ├── data_dictionary.csv
-│   ├── quality_issue_log.csv
-│   ├── quality_before_after.csv
-│   ├── validation_results.csv
-│   └── final_report.md
-├── figures/
-├── requirements.txt
-├── README.md
-└── .gitignore
-```
-
-## 5. Methodology
-
-The project follows a sequential data wrangling workflow:
-
-### Stage 1: Data Understanding
-
-Inspect the dataset structure, variable types, dimensions, descriptive statistics, and initial data characteristics.
-
-### Stage 2: Data Quality Assessment
-
-Identify missing values, duplicate records, inconsistent data formats, invalid values, and potential anomalies.
-
-### Stage 3: Data Cleaning and Transformation
-
-Apply documented cleaning decisions, including metadata completeness handling, audio extraction failure handling, text standardization, duplicate resolution, flag creation, and data type conversion.
-
-Only transformations implemented in the project notebooks and Python scripts are considered completed.
-
-### Stage 4: Data Validation
-
-Evaluate the processed dataset using schema checks, completeness checks, domain constraints, uniqueness checks, and reproducibility tests.
-
-### Stage 5: Exploratory Data Analysis
-
-Conduct descriptive analysis using statistical summaries, visualizations, and evidence-based findings.
-
-## 6. Key Findings
-
-The final findings will be reported after the EDA notebook has been executed successfully.
-
-1. **Genre distribution:** [Insert finding supported by the processed dataset.]
-2. **Track popularity:** [Insert finding supported by the processed dataset.]
-3. **Audio feature relationships:** [Insert finding supported by the processed dataset.]
-
-See the EDA notebook and reports directory for detailed results.
-
-## 7. Reproducibility Instructions
-
-### Requirements
-
-- Python 3.10 or later
-- Jupyter Notebook or VS Code
-- Git
-
-### Installation
-
-Clone this repository:
-
-```bash
+```sh
 git clone https://github.com/rrasa/Final-Project-Teknik-Sampling-dan-Data-Wragling.git
 cd Final-Project-Teknik-Sampling-dan-Data-Wragling
 ```
 
-Install dependencies:
-
-```bash
-pip install -r requirements.txt
+```sh
+python -m pip install -r requirements.txt
+python -m jupyter notebook
 ```
 
-Run the notebooks in the following order:
+1. Untuk mereproduksi dataset final, buka **Notebook 03** dan jalankan seluruh sel. Notebook membaca `data/raw/spotify_songs.csv` jika tersedia. Jika file belum ada, notebook mengunduhnya dari commit sumber di atas. Untuk penggunaan offline, simpan CSV sumber di lokasi tersebut terlebih dahulu.
+2. Jalankan seluruh sel **Notebook 04**. Hasil rujukan adalah **32.504 baris × 31 kolom**, **14 pemeriksaan PASS**, dan hasil yang identik saat pipeline diulang. [Dataset final](data/processed/spotify_processed.csv) · [Hasil validasi](reports/validation_results.csv) · [Ringkasan reproduksibilitas](reports/reproducibility_summary.txt)
+3. Untuk menjalankan **Notebook 05 di Kaggle**, lampirkan tepat satu file bernama `spotify_songs.csv` melalui panel **Input**, lalu pilih **Run All**. Sel pertama menampilkan lokasi CSV dan ukuran data awal. Notebook ini menyimpan hasil ekspor di folder `spotify_outputs/` pada direktori kerja sesi.
 
-1. `01_data_understanding.ipynb`
-2. `02_quality_assessment.ipynb`
-3. `03_cleaning_transformation.ipynb`
-4. `04_Validation_EDA.ipynb`
+Kode pipeline dapat ditelusuri di [src](src/). Perbandingan kualitas tersedia dalam [tabel sebelum dan sesudah](reports/quality_before_after.csv), sedangkan visualisasi tersimpan di [figures](figures/).
 
-Ensure the original dataset is available at the location specified in the notebook configuration.
+## Anggota dan kontribusi
 
-## 8. Team Members and Contributions
+Ringkasan berikut mengacu pada berkas yang tercatat dalam riwayat commit kelompok.
 
-| Member | Student ID | Contributions |
+| Anggota | NIM | Kontribusi yang tercatat |
 |---|---|---|
-| Muhammad Rasya Samrid Pratama | 5052251033 | [Specify actual contributions] |
-| Stevanus Fisichella Widyanto | 5052251006 | [Specify actual contributions] |
+| Stevanus Fisichella Widyanto (`stevanusfsc`) | 5052251006 | Memperbarui Notebook 01–03 yang mencakup pemahaman data, audit kualitas, dan preprocessing. |
+| Muhammad Rasya Samrid Pratama (`rrasa`) | 5052251033 | Mengunggah berkas proyek awal, modul Python, Notebook 04, dan hasil validasi serta reproduksibilitas. |
 
-Contributions should be updated according to the actual division of work.
+**Penggunaan AI.** Kelompok menggunakan bantuan OpenAI Codex untuk meninjau kelengkapan proyek, menyatukan pipeline, menjalankan pemeriksaan, serta menyusun dan merevisi notebook publikasi dan dokumentasi.
 
-## 9. Kaggle Publication
+## Penggunaan data
 
-**Public Kaggle Notebook:** [Insert published Kaggle Notebook URL here.]
-
-The Kaggle Notebook presents the dataset description, data quality assessment, cleaning and transformation workflow, validation, exploratory analysis, findings, and limitations.
-
-## 10. Limitations
-
-- The dataset may not represent all Spotify tracks or listeners.
-- Popularity scores may vary over time.
-- A track may appear in multiple playlists, so observations do not necessarily represent unique songs.
-- Removing incomplete or invalid observations may affect the composition of the analyzed sample.
-- Correlation between audio features does not establish causality.
-
-## 11. License and Data Usage
-
-The original dataset remains subject to its source license and redistribution terms. Users should verify the applicable terms before reusing or redistributing the data.
-
----
-
-**Project:** Final Project - Teknik Sampling dan Data Wrangling  
-**Repository:** [GitHub Repository](https://github.com/rrasa/Final-Project-Teknik-Sampling-dan-Data-Wragling)
+Penggunaan dan distribusi ulang dataset mengikuti ketentuan sumber aslinya. Periksa ketentuan tersebut sebelum membagikan kembali data.

@@ -1,7 +1,5 @@
-raw_fingerprint: 13223186956221161850
 raw_shape: (32833, 23)
-clean_shape: (32504, 30)
-repeat_shape: (32504, 30)
-same_shape: True
+final_shape: (32504, 31)
 same_values_after_rerun: True
+processed_csv_matches: PASS
 reproducibility_status: PASS
