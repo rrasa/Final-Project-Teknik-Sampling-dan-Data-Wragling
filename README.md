@@ -66,3 +66,4 @@ python -m jupyter notebook
 **Penggunaan AI.** Kelompok menggunakan OpenAI Codex untuk meninjau kelengkapan proyek, menyatukan pipeline, menjalankan pemeriksaan, serta menyusun dan merevisi notebook publikasi dan dokumentasi.
 
 **Penggunaan data.** Penggunaan dan distribusi ulang dataset mengikuti ketentuan sumber aslinya.
+](https://github.com/rrasa)](https://github.com/rrasa)
