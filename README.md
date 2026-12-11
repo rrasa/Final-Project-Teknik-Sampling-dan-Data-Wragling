@@ -60,8 +60,8 @@ python -m jupyter notebook
 
 | Anggota | NIM | Kontribusi berdasarkan riwayat Git |
 |---|---|---|
-| Stevanus Fisichella Widyanto (`stevanusfsc`) | 5052251006 | Memperbarui Notebook 01–03 untuk pemahaman data, audit kualitas, dan preprocessing. |
-| Muhammad Rasya Samrid Pratama (`rrasa`) | 5052251033 | Mengunggah berkas proyek awal, modul Python, Notebook 04, serta hasil validasi dan reproduksibilitas. |
+| Stevanus Fisichella Widyanto (`stevanusfsc`) | 5052251006 | Membangun Notebook 01–03 untuk pemahaman data, audit kualitas, dan preprocessing. |
+| Muhammad Rasya Samrid Pratama (`rrasa`) | 5052251033 | Mengunggah berkas proyek awal, modul Python. Membangun Notebook 04, serta hasil validasi dan reproduksibilitas. |
 
 **Penggunaan AI.** Kelompok menggunakan OpenAI Codex untuk meninjau kelengkapan proyek, menyatukan pipeline, menjalankan pemeriksaan, serta menyusun dan merevisi notebook publikasi dan dokumentasi.
 
